@@ -1,4 +1,7 @@
 #include <iostream>
+#include <cstdlib> // abs
+// #include <algorithm> // min
+#include <climits> // INT_MAX
 #define InitSize 50
 using namespace std;
 
@@ -161,13 +164,13 @@ void Partition(SqList &L)
     int pivot = L.data[0], left = 0, right = L.length - 1;
     while (left < right)
     {
-        while (left < right && L.data[right] > pivot)
+        while (left < right && L.data[right] >= pivot)
         {
             right--;
         }
         L.data[left] = L.data[right];
 
-        while (left < right && L.data[left] < pivot)
+        while (left < right && L.data[left] <= pivot)
         {
             left++;
         }
@@ -179,6 +182,9 @@ void Partition(SqList &L)
 // 循环左移 p 位，这个思路非常巧妙，仔细理解
 void LeftRotate(SqList &L, int p)
 {
+    // 这步归一化
+    int n = L.length;
+    p = ((p % n) + n) % n; // 先归一化，再判 0
     if (L.length == 0)
         return;
     if (p == 0)
@@ -212,7 +218,10 @@ int Majority(SqList &L)
     {
         if (L.data[i] == num)
             count++;
-        count--;
+        else
+        {
+            count--;
+        }
         if (count == 0)
         {
             num = L.data[i];
@@ -297,7 +306,7 @@ int findMissMin(SqList L)
     }
 
     // 用负号表示标记过，将原来的值改为负数，比如3存在数组2的位置，将2改为原来的相反数标记i+1存在过了
-    for (int i = 0; i > L.length; i++)
+    for (int i = 0; i < L.length; i++)
     {
         int v = L.data[i] > 0 ? L.data[i] : -L.data[i];
         if (v <= L.length && L.data[v - 1] > 0)
@@ -326,7 +335,7 @@ int MinDistance(SqList A, SqList B, SqList C)
 {
     int i = 0, j = 0, k = 0;
     int res = INT_MAX; // 自带的宏定义的最大值
-    while (i < A.length && j < B.length && C.length)
+    while (i < A.length && j < B.length && k < C.length)
     {
         int d = abs(A.data[i] - B.data[j]) + abs(A.data[i] - C.data[k]) + abs(B.data[j] - C.data[k]);
         if (d < res)
@@ -427,6 +436,7 @@ bool DelMinX(SqList &L, int &minv)
     }
     minv = L.data[pos];
     L.data[pos] = L.data[L.length - 1];
+    L.length--;
     return true;
 }
 
@@ -436,7 +446,7 @@ void SplitByZero(SqList &L)
     int left = 0, right = L.length - 1;
     while (left < right)
     {
-        while (left < right && L.data[right] > 0)
+        while (left < right && L.data[right] >= 0)
         {
             right--;
         }

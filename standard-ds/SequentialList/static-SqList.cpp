@@ -79,7 +79,7 @@ bool ListInsert(SqList &L, int i, ElemType e)
     if (L.length >= InitSize)
         return false;
 
-    for (int j = L.length; j >= 1; j--)
+    for (int j = L.length; j >= i; j--)
         L.data[j] = L.data[j - 1];
 
     L.data[i - 1] = e;

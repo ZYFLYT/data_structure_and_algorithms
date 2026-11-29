@@ -72,7 +72,7 @@ bool NextElem(DynList L, ElemType cur, ElemType &next)
     {
         if (L.data[i] == cur)
         {
-            if (i = L.length - 1)
+            if (i == L.length - 1)
                 return false;
             next = L.data[i + 1];
             return true;
@@ -89,7 +89,7 @@ bool ListInsert(DynList &L, int i, ElemType e)
     if (L.length >= L.maxSize)
         return false;
 
-    for (int j = L.length; j >= 1; j--)
+    for (int j = L.length; j >= i; j--)
         L.data[j] = L.data[j - 1];
 
     L.data[i - 1] = e;
